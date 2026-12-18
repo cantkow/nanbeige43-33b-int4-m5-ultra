@@ -8,7 +8,7 @@ converted: the checkpoint's packed int4 weights (21.0 GiB) are read in place.
 The INT4 release is the fast one: one stream decodes at 47-48 tokens/s against 16.3 for the bf16 release. Its
 quantization is Nanbeige's, and it costs something against the bf16 release
 (mean KL 0.087, top-1 90.8%, [below](#quality-what-the-int4-release-costs)); for the exact model, serve the bf16 release
-with [nanbeige43-33b-bf16-m5-ultra](https://github.com/BobClawblaw/nanbeige43-33b-bf16-m5-ultra).
+with [nanbeige43-33b-bf16-m5-ultra](https://github.com/cantkow/nanbeige43-33b-bf16-m5-ultra).
 
 The engine is upstream [TensorFold](https://github.com/ashhart/TensorFold)'s main, pinned in `recipe.toml`: its
 `llama` Metal family and the INT4 reading landed with
@@ -112,14 +112,14 @@ the difference from the bf16 release is the release's own. On the same 1,500 pos
 |---|---:|---:|
 | HF transformers on the INT4 release | 0.082 | 90.8% |
 | TensorFold on the INT4 release (this recipe) | 0.087 | 90.8% |
-| TensorFold on the bf16 release ([nanbeige43-33b-bf16-m5-ultra](https://github.com/BobClawblaw/nanbeige43-33b-bf16-m5-ultra)) | 0.0015 | 99.1% |
+| TensorFold on the bf16 release ([nanbeige43-33b-bf16-m5-ultra](https://github.com/cantkow/nanbeige43-33b-bf16-m5-ultra)) | 0.0015 | 99.1% |
 
 No quality suite (benchmarks of answers) was run on this recipe, so how much the KL above changes answers is not
 measured here.
 
 ## Measured
 
-Through [recipe-harness](https://github.com/BobClawblaw/recipe-harness) (target `nanbeige43-33b-int4-m5`), greedy,
+Through [recipe-harness](https://recipes.c21r.com) (target `nanbeige43-33b-int4-m5`), greedy,
 256-token replies, engine b331731e6; the raw results are in `evidence/`.
 
 | | streams | prose | code | structured | list | first token |
@@ -153,7 +153,7 @@ against 46.6 plain, -18% to +1% a prompt; the table is in this repository's hist
 `--drafter` for this checkpoint by name ([#1782](https://github.com/ashhart/TensorFold/pull/1782)), so the recipe no
 longer offers it, and a `local.toml` that still sets `drafter = true` is refused by `python3 -m mac validate` and `up`.
 The lane engine's own copy drafts (`drafts = true`) stay on: they cost no drafter steps. For drafting with the 3B, serve
-the bf16 release ([nanbeige43-33b-bf16-m5-ultra](https://github.com/BobClawblaw/nanbeige43-33b-bf16-m5-ultra)), where a
+the bf16 release ([nanbeige43-33b-bf16-m5-ultra](https://github.com/cantkow/nanbeige43-33b-bf16-m5-ultra)), where a
 33B step is slower and drafts pay.
 
 ## Notes
